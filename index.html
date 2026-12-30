@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Explore a demo directory of 600 fictional Indian companies. Search current and former names or CIN, and filter by state and status.">
+  <title>Company search · FileSure</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="companies.js"></script>
+  <script defer src="search.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#query">Skip to search</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./" aria-label="FileSure company search home"><img src="mark.svg" width="34" height="38" alt="">FileSure</a>
+      <nav aria-label="Company directory">
+        <button type="button" id="browse" aria-pressed="true">Company search</button>
+        <button type="button" id="saved" aria-pressed="false"><span data-icon="bookmark"></span><span>Saved<span class="wide"> companies</span></span><span id="saved-count" hidden></span></button>
+      </nav>
+      <button type="button" id="tips" aria-label="Search tips" aria-haspopup="dialog"><span data-icon="help"></span><span class="wide">Search tips</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="waterfront" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <h1 id="title"><span id="lead">Find the right</span> <strong id="accent">company.</strong></h1>
+        <p id="summary">Search 600 companies across 10 Indian states by current name, former name or CIN.</p>
+        <form id="search" role="search" autocomplete="off">
+          <div class="query-field">
+            <span data-icon="search"></span>
+            <label class="sr-only" for="query">Company name, former name or company number (CIN)</label>
+            <input placeholder="Enter a company name, former name or CIN" id="query" name="q" enterkeyhint="search" type="search" autocapitalize="off" autocorrect="off" spellcheck="false">
+            <button type="button" id="clear" aria-label="Clear search" title="Clear search" hidden><span data-icon="x"></span></button>
+          </div>
+          <button id="submit" type="submit" class="primary" aria-controls="results">Search</button>
+        </form>
+        <div class="examples" id="examples"><span>Try</span>
+          <button data-example="Manthan Logistics">Manthan Logistics</button>
+          <button data-example="Bluepeak">Bluepeak</button>
+          <button data-example="U63241UP2023PTC100000" class="long-example">U63241UP2023PTC100000</button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap directory" aria-labelledby="count" id="results">
+      <div class="tools">
+        <div class="result-title">
+          <h2 id="count" tabindex="-1">Companies</h2>
+          <button id="reset" hidden>Clear filters</button>
+        </div>
+        <div class="filters" role="group" aria-label="Filter companies">
+          <div class="filter state">
+            <span data-icon="pin"></span>
+            <select aria-label="State" id="state" form="search"><option value="">All states</option></select>
+            <span data-icon="down"></span>
+          </div>
+          <div class="filter status">
+            <span data-icon="circle-check"></span>
+            <select aria-label="Status" id="status" form="search"><option value="">All statuses</option></select>
+            <span data-icon="down"></span>
+          </div>
+        </div>
+        <div class="sort">
+          <span data-icon="sort"></span>
+          <select id="sort" aria-label="Sort results">
+            <option value="match">Best match</option>
+            <option value="newest" selected>Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="az">Name A–Z</option>
+            <option value="za">Name Z–A</option>
+            <option value="capital">Highest capital</option>
+          </select>
+          <span data-icon="down"></span>
+        </div>
+      </div>
+      <p class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="context" hidden></div>
+      <div class="table-frame" id="table-frame">
+        <table aria-label="Company results">
+          <thead><tr>
+            <th scope="col">Company name</th><th scope="col">State</th>
+            <th scope="col">Incorporated</th><th scope="col">Paid-up capital</th>
+            <th scope="col">Status</th><th scope="col"><span class="sr-only">Save</span></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="pagination"></div>
+      </div>
+      <div id="empty" hidden></div>
+      <noscript>Enable JavaScript to search this directory.</noscript>
+    </section>
+  </main>
+  <footer class="wrap">Demo directory <span>·</span> All company records are fictional.</footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="message" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
